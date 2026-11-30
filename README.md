@@ -1,0 +1,1 @@
+## Vitalii Palamar 73194 | Group 2  | Task 6 Assignment
