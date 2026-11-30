@@ -6,6 +6,8 @@ out/
 
 .idea/
 
+java_assignment6.iml
+
 ### Eclipse ###
 .apt_generated
 .classpath
