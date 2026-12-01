@@ -3,8 +3,6 @@ import java.net.http.HttpClient;
 import java.net.http.HttpRequest;
 import java.net.http.HttpResponse;
 import java.util.Scanner;
-import java.util.regex.Matcher;
-import java.util.regex.Pattern;
 
 public class Main {
     private static final String FILE_URL = "https://ewib.nbp.pl/plewibnra?dokNazwa=plewibnra.txt";
@@ -36,22 +34,9 @@ public class Main {
 
         String[] lines = content.split("\\R");
 
-        Pattern pattern = Pattern.compile(
-                "^(\\d{3})\\s+(.+?)\\s{2,}"
-        );
-
         for (String line : lines) {
-
-            Matcher matcher = pattern.matcher(line);
-
-            if (matcher.find()) {
-
-                String abbreviatedNumber = matcher.group(1);
-                String bankName = matcher.group(2).trim();
-
-                if (abbreviatedNumber.equals(bankNumber)) {
-                    return abbreviatedNumber + " - " + bankName;
-                }
+            if(line.length() >= 3 && line.substring(0, 3).equals(bankNumber)) {
+                return line.trim();
             }
         }
 
